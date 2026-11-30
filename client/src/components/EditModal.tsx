@@ -217,7 +217,7 @@ const handleDropdownChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
                         <button
                             type="button"
                             id="btn-delete"
-                            onClick={() => deleteMutation.mutate(record.id)}
+                            onClick={() => deleteMutation.mutate(record.trelloData.id)}
                         >
                             {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
                         </button>
