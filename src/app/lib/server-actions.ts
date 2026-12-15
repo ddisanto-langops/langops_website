@@ -1,8 +1,22 @@
+/**
+ * IMPORTANT NOTES: LangOps API
+ * READ THIS TO AVOID WASTING YOUR TIME
+ *  1.  A LEADING slash is not needed when calling apiRequest(),
+ *      because it is automatically inserted in the API handler (langops-api.ts).
+ *      If you accidentally insert a LEADING slash in the server actions below,
+ *      your request WILL return a 404, and logs will not necessarily show the extra slash!
+ *  
+ *  2.  The LangOps API handler (langops-api.ts) automatically parses JSON, 
+ *      so don't call res.json() again in these server actions!
+ *      This does not apply to other APIs, like Crowdin.
+*/
+
+
 "use server"
 
 import { apiRequest } from "./langops-api";
 import { revalidatePath } from "next/cache";
-import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct } from "./types";
+import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, StringMapResponse } from "./types";
 
 export async function restoreProduct(id: string) {
     const res = await apiRequest(`products/restore/${id}`, {method: 'PATCH'})
@@ -46,6 +60,18 @@ export async function getProjectFiles(projectId: number) {
         })
         const data: CrowdinFilesResponse = await res.json()
         return data
+    } catch {
+        return null
+    }
+}
+
+export async function getStringMap(projectId: number, fileId: number) {
+    try {
+        const res = await apiRequest(`idml/map?projectId=${projectId}&fileId=${fileId}`, {
+            method: 'GET'
+        })
+        return res as unknown as StringMapResponse
+
     } catch {
         return null
     }

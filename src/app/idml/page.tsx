@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { NavBar } from "../ui/nav";
 import { IdmlSelectors } from "./components/selectors";
+import { IdmlTextbox } from "./components/textboxes";
 
 export default function IdmlPage() {
     return (
@@ -12,7 +14,14 @@ export default function IdmlPage() {
                 </p>
             </div>
             <div>
-                <IdmlSelectors />
+                <Suspense>
+                    <IdmlSelectors />
+                </Suspense>
+            </div>
+            <div className="grid justify-items-center">
+                <Suspense>
+                    <IdmlTextbox />
+                </Suspense>
             </div>
         </div>
     )

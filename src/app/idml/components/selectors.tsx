@@ -5,11 +5,17 @@ import styles from "@/app/lib/filter.module.css";
 import { ComboBox, ComboBoxItem } from "@/app/ui/components/Dropdown/ComboBox";
 import { useEffect, useState } from "react";
 import { CrowdinFilesResponse, CrowdinProjectResponse } from "@/app/lib/types";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 export function IdmlSelectors() {
+    const router = useRouter()
+    const pathname = usePathname()
+    const searchParams = useSearchParams()
+
     const [crowdinProjects, setCrowdinProjects] = useState<CrowdinProjectResponse | null>(null)
-    const [projectFiles, setProjectFiles] = useState<CrowdinFilesResponse | null>(null)
     const [projectId, setProjectId] = useState<number | null>(null)
+    const [projectFiles, setProjectFiles] = useState<CrowdinFilesResponse | null>(null)
+    const [selectedFile, setSelectedFile] = useState<string | null>("")
 
     useEffect(() => {
         const fetchCrowdinProjects = async () => {
@@ -34,6 +40,20 @@ export function IdmlSelectors() {
 
     const handleProjectSelect = (id: number) => {
         setProjectId(id)
+        setSelectedFile(null)
+
+        const params = new URLSearchParams(searchParams.toString())
+        params.set("project", String(id))
+        params.delete("file")
+        router.push(`${pathname}?${params.toString()}`)
+    }
+
+    const handleFileSelect = (name: string, id: number) => {
+        setSelectedFile(name)
+
+        const params = new URLSearchParams(searchParams.toString())
+        params.set("file", String(id))
+        router.push(`${pathname}?${params.toString()}`)
     }
 
     return (
@@ -66,6 +86,7 @@ export function IdmlSelectors() {
                 selectionMode="single"
                 placeholder="Select File..."
                 aria-label="files"
+                value={selectedFile}
             >
                 {
                     projectFiles ?
@@ -76,7 +97,7 @@ export function IdmlSelectors() {
                                 key={file.data.id}
                                 id={file.data.name}
                                 textValue={file.data.name}
-
+                                onClick={() => handleFileSelect(file.data.name, file.data.id)}
                             >
                                 {file.data.name}
                             </ComboBoxItem>
