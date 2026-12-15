@@ -114,7 +114,7 @@ export interface UrlSearchProps {
 
 /**
  * ----------------------------------------------
- * RESPONSES
+ * LangOps API RESPONSES
  * ---------------------------------------------- 
 */
 
@@ -201,4 +201,30 @@ export class LangOpsApiError extends Error {
         this.name = "LangOpsApiError"
         this.errorCode = errorCode
     }
+}
+
+
+/**
+ * ----------------------------------------------
+ * Crowdin API RESPONSES
+ * ---------------------------------------------- 
+*/
+
+export interface CrowdinProjectResponse {
+    data: Array<{
+        data: {
+            name: string
+            id: number
+        }
+    }>
+}
+
+export interface CrowdinFilesResponse {
+    data: Array<{
+        data: {
+            id: number
+            name: string
+            type: string
+        }
+    }>
 }

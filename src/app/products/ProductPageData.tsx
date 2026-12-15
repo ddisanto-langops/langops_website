@@ -18,7 +18,7 @@ export async function ProductData({ searchParams }: UrlSearchProps) {
     }
     const query = buildQuery(filters)
     const endpoint = `products?${query}`
-    const products: PaginatedProductResponse = await apiRequest(endpoint, { method: 'GET' })
+    const products = await apiRequest(endpoint, { method: 'GET' }) as unknown as PaginatedProductResponse
 
     return (
         <div>

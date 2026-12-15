@@ -6,7 +6,7 @@ export function Sidebar() {
         <div className={styles.sidebar}>
             <Link href={"/stats"}>Translation Statistics</Link>
             <Link href={"/products"}>View & Search Products</Link>
-            <a>Label IDML Files</a>
+            <Link href={"/idml"}>Label IDML Files</Link>
             <a>Manage Failed Products</a>
             <a>View API Docs</a>
         </div>
