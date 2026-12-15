@@ -10,9 +10,10 @@ export async function restoreProduct(id: string) {
 }
 
 export async function editProduct(product: LangOpsProduct) {
-    await apiRequest(`products/edit/${product.trelloData.id}`, {
+    const res = await apiRequest(`products/user-edit/${product.trelloData.id}`, {
         method: 'PATCH',
         body: JSON.stringify(product)
     })
     revalidatePath('/products')
+    return res.status
 }

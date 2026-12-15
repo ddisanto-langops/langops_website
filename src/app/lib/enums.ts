@@ -8,11 +8,11 @@ export const customFieldEnum = {
 
 
 export const statusEnum = [
-    "Archived",
-    "Published",
-    "Pending",
-    "Deleted",
-    "Unknown"
+    "archived",
+    "published",
+    "pending",
+    "deleted",
+    "unknown"
 ]
 
 export const productCodeEnum: string[] = [

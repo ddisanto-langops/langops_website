@@ -1,4 +1,4 @@
-export async function apiRequest(endpoint: string, options: RequestInit) {
+export async function apiRequest(endpoint: string, options: RequestInit): Promise<Response> {
     const basepath = process.env.BASEPATH
     if (!basepath) throw new Error("Unable to query LangOps API: no basepath defined")
     const res = await fetch(

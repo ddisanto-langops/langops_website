@@ -19,14 +19,8 @@ export function EditModal({ product }: ModalDetailsProps) {
 
     const router = useRouter()
 
-    const [modalData, setModalData] = useState({
-        ...product,
-        trelloData: {
-            ...product.trelloData,
-            dueDate: dateTimeFormat(product.trelloData.dueDate),
-            dateLastActivity: dateTimeFormat(product.trelloData.dateLastActivity),
-        }
-    })
+    const [modalData, setModalData] = useState<LangOpsProduct>(product)
+    const [lastRequestStatus, setLastRequestStatus] = useState<number | null>(null)
 
     const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = event.target;
@@ -55,8 +49,10 @@ export function EditModal({ product }: ModalDetailsProps) {
 
     }
 
-    const handleSave = (product: LangOpsProduct) => {
-        editProduct(product)
+    const handleSave = async () => {
+        const status = await editProduct(modalData)
+        setLastRequestStatus(status)
+        router.back()
     }
     
     return (
@@ -117,7 +113,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Due:</h2>
             <input
                 name="trelloData.dueDate"
-                value={modalData.trelloData.dueDate ?? ""}
+                value={dateTimeFormat(modalData.trelloData.dueDate) ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -125,7 +121,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Last Activity:</h2>
             <input
                 name="trelloData.dateLastActivity"
-                value={modalData.trelloData.dateLastActivity ?? ""}
+                value={dateTimeFormat(modalData.trelloData.dateLastActivity) ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -160,7 +156,7 @@ export function EditModal({ product }: ModalDetailsProps) {
         <div className='flex flex-row p-4 justify-self-center gap-6'>
             <button 
                 className='bg-green-500 p-2 rounded-md cursor-pointer hover:bg-green-600 text-white font-bold transition-colors duration-200'
-                onClick={() => handleSave(modalData)}
+                onClick={handleSave}
             >
                 Save
             </button>

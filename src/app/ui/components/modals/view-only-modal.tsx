@@ -95,7 +95,7 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
         <h2>Localized Title:</h2>
         <input 
             disabled={true} 
-            defaultValue={product.trelloData.localizedTitle}
+            defaultValue={product.trelloData.localizedTitle ?? ""}
             className={inputStyles}
         >
         </input>
@@ -116,7 +116,7 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
         <h2>Due:</h2>
         <input
           disabled={true}
-          defaultValue={dateTimeFormat(product.trelloData.dueDate)}
+          defaultValue={dateTimeFormat(product.trelloData.dueDate ?? "")}
           className={inputStyles}
         >
         </input>
@@ -130,21 +130,21 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
         <h2>Words:</h2>
         <input
           disabled={true}
-          defaultValue={product.trelloData.wordCount}
+          defaultValue={product.trelloData.wordCount ?? 0}
           className={inputStyles}
         >
         </input>
         <h2>Translation Progress:</h2>
         <input
           disabled={true}
-          defaultValue={product.crowdinData.translationProgress?? 0}
+          defaultValue={product.crowdinData?.translationProgress ?? 0}
           className={inputStyles}
         >
         </input>
         <h2>Approval Progress:</h2>
         <input
           disabled={true}
-          defaultValue={product.crowdinData.approvalProgress ?? 0}
+          defaultValue={product.crowdinData?.approvalProgress ?? 0}
           className={inputStyles}
         >
         </input>
