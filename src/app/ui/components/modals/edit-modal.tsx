@@ -7,6 +7,7 @@ import CopyButton from '@/app/ui/components/copy-button'
 import { statusEnum, supportedLanguageEnum } from '@/app/lib/enums';
 import ISO6391 from 'iso-639-1'
 import { useRouter } from 'next/navigation';
+import { editProduct } from '@/app/lib/server-actions';
 
 interface ModalDetailsProps {
   product: LangOpsProduct
@@ -16,14 +17,12 @@ export function EditModal({ product }: ModalDetailsProps) {
     const inputStyles = "rounded-md bg-sky-500/50 p-2 text-white overflow-scroll"
     const selectStyles = "field-sizing-content rounded-md bg-sky-500/50 p-2 cursor-pointer text-white"
 
-    const router = useRouter() // using this to navigate out of modal
+    const router = useRouter()
 
-    // 1. Initialize state with normalized strings so inputs can mutate them naturally
     const [modalData, setModalData] = useState({
         ...product,
         trelloData: {
             ...product.trelloData,
-            // Format dates immediately upon state initialization so they match input values
             dueDate: dateTimeFormat(product.trelloData.dueDate),
             dateLastActivity: dateTimeFormat(product.trelloData.dateLastActivity),
         }
@@ -55,6 +54,10 @@ export function EditModal({ product }: ModalDetailsProps) {
         router.back()
 
     }
+
+    const handleSave = (product: LangOpsProduct) => {
+        editProduct(product)
+    }
     
     return (
         <>
@@ -69,7 +72,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Title:</h2>
             <input 
                 name="trelloData.title"
-                value={modalData.trelloData.title}
+                value={modalData.trelloData.title ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -77,7 +80,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Localized Title:</h2>
             <input 
                 name="trelloData.localizedTitle"
-                value={modalData.trelloData.localizedTitle}
+                value={modalData.trelloData.localizedTitle ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -85,7 +88,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Language:</h2>
             <select
                 name="trelloData.targetLanguage"
-                value={modalData.trelloData.targetLanguage} 
+                value={modalData.trelloData.targetLanguage ?? ""} 
                 className={selectStyles}
                 onChange={handleChange}
             >
@@ -114,7 +117,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Due:</h2>
             <input
                 name="trelloData.dueDate"
-                value={modalData.trelloData.dueDate} // Storing pre-formatted value in state unfreezes input field
+                value={modalData.trelloData.dueDate ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -122,7 +125,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <h2>Last Activity:</h2>
             <input
                 name="trelloData.dateLastActivity"
-                value={modalData.trelloData.dateLastActivity} // Storing pre-formatted value in state unfreezes input field
+                value={modalData.trelloData.dateLastActivity ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -131,7 +134,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <input
                 type="number"
                 name="trelloData.wordCount"
-                value={modalData.trelloData.wordCount}
+                value={modalData.trelloData.wordCount ?? 0}
                 className={inputStyles}
                 onChange={handleChange}
             />
@@ -142,7 +145,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                 name="crowdinData.translationProgress"
                 value={modalData.crowdinData?.translationProgress ?? 0}
                 className={inputStyles}
-                onChange={handleChange} // Added missing change listener
+                onChange={handleChange}
             />
 
             <h2>Approval Progress:</h2>
@@ -155,7 +158,12 @@ export function EditModal({ product }: ModalDetailsProps) {
             />
         </div>
         <div className='flex flex-row p-4 justify-self-center gap-6'>
-            <button className='bg-green-500 p-2 rounded-md cursor-pointer hover:bg-green-600 text-white font-bold transition-colors duration-200'>Save</button>
+            <button 
+                className='bg-green-500 p-2 rounded-md cursor-pointer hover:bg-green-600 text-white font-bold transition-colors duration-200'
+                onClick={() => handleSave(modalData)}
+            >
+                Save
+            </button>
             <button 
                 className='bg-red-500 p-2 rounded-md cursor-pointer hover:bg-red-700 text-white font-bold transition-colors duration-200'
                 onClick={handleCancel}
