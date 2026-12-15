@@ -53,33 +53,42 @@ export function Filter() {
         dateTo: toUrl,
       }));
       return;
+    } else {
+      setDateRange(null)
     }
 
     const today = new Date();
-    const dateFrom = `${today.getFullYear()}-01-01`;
-    const dateTo = today.toISOString().slice(0, 10);
+    const getDateFrom = () => {
+      if (pathname.startsWith("/products")) {
+        return undefined
+      } else {
+        return `${today.getFullYear()}-01-01`
+      }
+    }
+    
+    const getDateTo = () => {
+      if (pathname.startsWith("/products")) {
+        return undefined
+      } else {
+        return today.toISOString().slice(0, 10)
+      }
+    }
 
-    setDateRange({
-      start: parseDate(dateFrom),
-      end: parseDate(dateTo),
-    });
+    const dateFrom = getDateFrom()
+    const dateTo = getDateTo()
+    
+    if (dateFrom && dateTo) {
+      setDateRange({
+        start: parseDate(dateFrom),
+        end: parseDate(dateTo)
+      })
+    }
 
     setDraftQuery((prev) => ({
       ...prev,
       dateFrom,
       dateTo,
-    }));
-
-    const qs = buildQuery({
-      targetLanguages: searchParams.getAll("targetLanguages"),
-      productCodes: searchParams.getAll("productCodes"),
-      mediaGroups: searchParams.getAll("mediaGroups"),
-      status: searchParams.getAll("status"),
-      dateFrom,
-      dateTo,
-    });
-
-    router.replace(qs ? `${pathname}?${qs}` : pathname);
+    }))
   }, [searchParams, pathname, router]);
 
   const handleLanguageFilter = (values: Key[]) => {
@@ -140,34 +149,32 @@ export function Filter() {
       status: draftQuery?.status,
       search: draftQuery?.search
     };
-
     const query = buildQuery(filters);
     router.push(query ? `${pathname}?${query}` : pathname);
   };
 
-  const handleClear = () => {
-    const today = new Date();
-    const dateFrom = `${today.getFullYear()}-01-01`;
-    const dateTo = today.toISOString().slice(0, 10);
-
-    setDraftQuery({
-      targetLanguages: [],
-      productCodes: [],
-      mediaGroups: [],
-      status: [],
-      search: "",
-      dateFrom,
-      dateTo
-    });
-
-    setDateRange({
-      start: parseDate(dateFrom),
-      end: parseDate(dateTo),
-    });
-
-    const qs = buildQuery({ dateFrom, dateTo });
-    router.push(`${pathname}?${qs}`);
-  };
+  const handleReset = () => {
+    const today = new Date()
+    if (pathname.includes("/products")) {
+      setDraftQuery({})
+      router.push("/products")
+    } else {
+      const dateFrom = `${today.getFullYear()}-01-01`;
+      const dateTo = today.toISOString().slice(0, 10);
+      setDraftQuery({
+        targetLanguages: [],
+        productCodes: [],
+        mediaGroups: [],
+        status: [],
+        search: "",
+        dateFrom: dateFrom,
+        dateTo: dateTo
+      })
+      const query = buildQuery({ dateFrom, dateTo });
+      router.push(`${pathname}?${query}`);
+    }
+  }
+  
 
   return (
     <div className={styles.filterDiv}>
@@ -248,7 +255,7 @@ export function Filter() {
 
         <DateRangePicker
           aria-label="date range"
-          value={dateRange}
+          value={dateRange ?? null}
           onChange={handleDateRange}
         />
       </div>
@@ -264,7 +271,7 @@ export function Filter() {
         <button
           type="button"
           className={styles.clearButton}
-          onClick={handleClear}
+          onClick={handleReset}
         >
           Reset
         </button>

@@ -5,7 +5,7 @@ import { toArray } from "@/app/lib/functions"
 import { GetProductFilters, PaginatedProductResponse } from "@/app/lib/types";
 import { ProductTable } from "./components/productTable";
 
-export async function ProductData({ searchParams}: UrlSearchProps) {
+export async function ProductData({ searchParams }: UrlSearchProps) {
     const params = await searchParams
     const filters: GetProductFilters = {
             targetLanguages: toArray(params.targetLanguages),

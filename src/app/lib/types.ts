@@ -56,8 +56,8 @@ export interface LangOpsProduct {
 
 export interface GetProductFilters {
     targetLanguages?: string[] | undefined
-    dateFrom?: string | undefined
-    dateTo?: string | undefined
+    dateFrom?: string | undefined | null
+    dateTo?: string | undefined | null
     productCodes?: string[] | undefined
     mediaGroups?: string[] | undefined
     search?: string | undefined

@@ -21,7 +21,6 @@ export const productCodeEnum: string[] = [
      * which also acts as a source of truth for conditions
      * governing media group assignment via the assignMediaGroups function
      * found in the BaseCard class.
-     * TODO: implement assignMediaGroups
     */ 
 
     'AD',       // always audio_video
