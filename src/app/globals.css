@@ -4,3 +4,36 @@
 select > option {
     background-color: hsl(209, 65%, 27%);
 }
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+@layer utilities {
+  .custom-scrollbar {
+    /* Firefox */
+    scrollbar-width: auto;
+    scrollbar-color: #fdba74 #1e293b; /* thumb (orange-300) track (slate-800) */
+  }
+
+  /* Chrome, Edge, Safari */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #1e293b; /* slate-800 */
+    border-radius: 0.375rem;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #fdba74; /* orange-300 */
+    border-radius: 9999px;
+    border: 2px solid #1e293b; /* adds padding around thumb */
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #fb923c; /* orange-400 */
+  }
+}

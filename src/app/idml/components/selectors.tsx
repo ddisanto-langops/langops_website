@@ -13,9 +13,10 @@ export function IdmlSelectors() {
     const searchParams = useSearchParams()
 
     const [crowdinProjects, setCrowdinProjects] = useState<CrowdinProjectResponse | null>(null)
-    const [projectId, setProjectId] = useState<number | null>(null)
     const [projectFiles, setProjectFiles] = useState<CrowdinFilesResponse | null>(null)
-    const [selectedFile, setSelectedFile] = useState<string | null>("")
+
+    const projectId = Number(searchParams.get("project")) ?? null
+    const fileId = Number(searchParams.get("file")) ?? null
 
     useEffect(() => {
         const fetchCrowdinProjects = async () => {
@@ -28,19 +29,16 @@ export function IdmlSelectors() {
     )
 
     useEffect(() => {
+        if (!projectId) return
         const fetchProjectFiles = async () => {
-            if (projectId) {
-                const files = await getProjectFiles(projectId)
-                setProjectFiles(files)
-            }
+            const files = await getProjectFiles(projectId)
+            setProjectFiles(files)
         }
         fetchProjectFiles()
     }, [projectId]
     )
 
     const handleProjectSelect = (id: number) => {
-        setProjectId(id)
-        setSelectedFile(null)
 
         const params = new URLSearchParams(searchParams.toString())
         params.set("project", String(id))
@@ -49,11 +47,21 @@ export function IdmlSelectors() {
     }
 
     const handleFileSelect = (name: string, id: number) => {
-        setSelectedFile(name)
-
         const params = new URLSearchParams(searchParams.toString())
         params.set("file", String(id))
         router.push(`${pathname}?${params.toString()}`)
+    }
+
+    const projectNameFromId = () => {
+        const project = crowdinProjects?.data.find((project) => project.data.id === projectId)
+        if (project) return project.data.name
+        return ""
+    }
+
+    const fileNameFromId = () => {
+        const file = projectFiles?.data.find((file) => file.data.id === fileId)
+        if (file) return file.data.name
+        return ""
     }
 
     return (
@@ -63,6 +71,7 @@ export function IdmlSelectors() {
                 selectionMode="single"
                 placeholder="Select Project..."
                 aria-label="projects"
+                value={projectNameFromId()}
             >
                 { crowdinProjects ?
                     crowdinProjects?.data?.map((project) => {
@@ -86,7 +95,7 @@ export function IdmlSelectors() {
                 selectionMode="single"
                 placeholder="Select File..."
                 aria-label="files"
-                value={selectedFile}
+                value={fileNameFromId()}
             >
                 {
                     projectFiles ?

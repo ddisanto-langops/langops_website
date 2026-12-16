@@ -177,8 +177,8 @@ export function Filter() {
   
 
   return (
-    <div className={styles.filterDiv}>
-      <div className={styles.selectorsDiv}>
+    <div className="flex flex-col justify-self-center w-auto h-auto gap-6 bg-sky-700 shadow-sm shadow-sky-700 rounded-lg p-4">
+      <div className="flex flex-row justify-self-center gap-6">
         <ComboBox
           className={styles.dropdown}
           selectionMode="multiple"
@@ -260,17 +260,17 @@ export function Filter() {
         />
       </div>
 
-      <div className={styles.buttonsDiv}>
+      <div className="flex flex-row gap-6 justify-center p-4">
         <button
           type="button"
-          className={styles.applyButton}
+          className="bg-green-400 hover:bg-green-500 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
           onClick={handleApply}
         >
           Apply
         </button>
         <button
           type="button"
-          className={styles.clearButton}
+          className="bg-red-400 hover:bg-red-500 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
           onClick={handleReset}
         >
           Reset

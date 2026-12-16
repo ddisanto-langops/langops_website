@@ -12,7 +12,7 @@
 */
 
 
-"use server"
+"use server";
 
 import { apiRequest } from "./langops-api";
 import { revalidatePath } from "next/cache";
