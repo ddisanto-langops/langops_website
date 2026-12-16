@@ -263,14 +263,14 @@ export function Filter() {
       <div className="flex flex-row gap-6 justify-center p-4">
         <button
           type="button"
-          className="bg-emerald-500 hover:bg-green-600 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
+          className="bg-blue-500 hover:bg-blue-600 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
           onClick={handleApply}
         >
           Apply
         </button>
         <button
           type="button"
-          className="bg-rose-500 hover:bg-rose-700 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
+          className="bg-red-500 hover:bg-red-700 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
           onClick={handleReset}
         >
           Reset
