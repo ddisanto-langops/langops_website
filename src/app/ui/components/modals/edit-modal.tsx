@@ -64,7 +64,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                 <button
                     type="button"
                     aria-label="Close modal"
-                    className="absolute right-0 bg-slate-400/50 rounded-md p-2 text-white cursor-pointer hover:bg-slate-600/50"
+                    className="absolute top-0 right-0 bg-slate-400/50 rounded-md p-2 text-white cursor-pointer hover:bg-slate-600/50"
                     onClick={handleCancel}
                 >
                     <X className="w-4 h-4" />
@@ -209,7 +209,7 @@ export function EditModal({ product }: ModalDetailsProps) {
             <div className="flex flex-row p-4 justify-center gap-6">
                 <button
                 type="button"
-                className="bg-green-500 p-2 rounded-md cursor-pointer hover:bg-green-600 text-white font-bold transition-colors duration-200"
+                className="bg-blue-600 p-2 rounded-md cursor-pointer hover:bg-blue-700 text-white font-bold transition-colors duration-200"
                 onClick={handleSave}
                 >
                 Save
