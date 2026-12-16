@@ -40,7 +40,7 @@ export function EditableLink({ link, name, displayName, onChange } : EditableLin
     };
 
     return (
-        <div className="bg-blue-700/50 p-2 rounded-lg">
+        <div className="bg-sky-600/80 p-2 rounded-lg shadow-md shadow-sky-600/30">
             <div className="flex flex-col text-white text-xs text-center">
                 <h1>{displayName}</h1>
             </div>
@@ -66,7 +66,7 @@ export function EditableLink({ link, name, displayName, onChange } : EditableLin
                             type="button"
                             onClick={handleCopy}
                             aria-label={isCopied ? 'Copied' : 'Copy to clipboard'}
-                            className={isCopied ? "cursor-pointer inline-flex items-center gap-1.5 bg-green-600 p-2 rounded-md" : "cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 p-2 rounded-md"}
+                            className={isCopied ? "cursor-pointer inline-flex items-center gap-1.5 bg-green-600 p-2 rounded-md" : "cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 p-2 rounded-md"}
                             >
                                 {isCopied ? <Check className="w-4 h-4 text-white" /> : <Copy className="w-4 h-4 text-white" />}
                         </button>

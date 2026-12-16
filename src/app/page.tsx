@@ -14,7 +14,6 @@ export default function Home() {
       <NavBar />
       <h2 className="font-sans text-amber-100 font-bold text-3xl text-center m-4 mb-6">Welcome to the PCG LangOps Website!</h2>
       <p className='text-lg text-center text-amber-100'>This website offers tools for <strong>Language Managers</strong>, <strong>Administrative Assistants</strong>, and <strong>Solutions Architects</strong>.</p>
-      <p className='text-lg text-center text-amber-100'>You can find and track translation products across their lifecycle, filter statistics, and activate custom automations.</p>
       
       <div className='flex flex-row g-6 mt-6 flex-wrap justify-center'>
         <Link href={"/statistics"}>
@@ -52,7 +51,7 @@ export default function Home() {
         </Link>
       </div>   
 
-      <p className='text-sm text-amber-100 m-6'>Note: Data on this site is refreshed in near-real time.<br/>In some cases, changes may take a few moments to show up on the website.</p>     
+      <p className='fixed left-2 bottom-2 text-sm text-amber-100 m-6'>Note: Data on this site is refreshed in near-real time.<br/>In some cases, changes may take a few moments to show up on the website.</p>     
     </div>
   );
 }

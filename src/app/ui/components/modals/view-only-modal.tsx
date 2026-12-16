@@ -39,7 +39,7 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
       <span className="text-center font-bold text-white text-xl p-4">
         Product Details
       </span>
-      <p className='block text-center text-white bg-blue-900/70 rounded-md p-2 m-6 w-auto justify-self-center'>{`This product has status "${product.productStatus}" and cannot be edited here. ` }
+      <p className="text-center text-amber-100 bg-blue-900/70 rounded-md p-2 m-6 w-fit self-center">{`This product has status "${product.productStatus}" and cannot be edited here. ` }
         {
           product.productStatus !== 'deleted' ?
           <Link 

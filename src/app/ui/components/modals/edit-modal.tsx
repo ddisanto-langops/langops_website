@@ -56,7 +56,7 @@ export function EditModal({ product }: ModalDetailsProps) {
     }
     
     return (
-        <div className="max-h-[90vh] overflow-y-auto flex flex-col p-4">
+        <div className="max-h-[90vh] flex flex-col p-4">
             <div className="relative flex items-center justify-center pb-2">
                 <span className="font-bold text-white text-xl">
                 Edit Product
@@ -112,7 +112,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                 ) : null}
             </div>
 
-            <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-3 items-center text-right w-[80%] mx-auto">
+            <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-3 items-center text-right w-[80%] mx-auto overflow-y-auto">
                 <h2>Title:</h2>
                 <input
                 name="trelloData.title"
