@@ -270,7 +270,7 @@ export function Filter() {
         </button>
         <button
           type="button"
-          className="bg-red-500 hover:bg-red-700 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
+          className="bg-red-600 hover:bg-red-700 h-auto w-auto p-2 rounded-md text-white font-bold cursor-pointer"
           onClick={handleReset}
         >
           Reset
