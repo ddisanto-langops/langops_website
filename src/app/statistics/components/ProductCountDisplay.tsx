@@ -1,5 +1,5 @@
 import { ProductCountResponse } from "@/app/lib/types"
-import styles from "@/app/stats/stats.module.css"
+import styles from "@/app/statistics/stats.module.css"
 
 interface ProductCountDisplayProps {
     productCount: ProductCountResponse

@@ -8,6 +8,8 @@ import { statusEnum, supportedLanguageEnum } from '@/app/lib/enums';
 import ISO6391 from 'iso-639-1'
 import { useRouter } from 'next/navigation';
 import { editProduct } from '@/app/lib/server-actions';
+import { EditableLink } from '../editable-link';
+import { X } from 'lucide-react';
 
 interface ModalDetailsProps {
   product: LangOpsProduct
@@ -20,7 +22,6 @@ export function EditModal({ product }: ModalDetailsProps) {
     const router = useRouter()
 
     const [modalData, setModalData] = useState<LangOpsProduct>(product)
-    const [lastRequestStatus, setLastRequestStatus] = useState<number | null>(null)
 
     const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = event.target;
@@ -50,122 +51,177 @@ export function EditModal({ product }: ModalDetailsProps) {
     }
 
     const handleSave = async () => {
-        const status = await editProduct(modalData)
-        setLastRequestStatus(status)
+        await editProduct(modalData)
         router.back()
     }
     
     return (
-        <>
-        <span className="block text-center font-bold text-white text-xl p-4">
-            Edit Product
-        </span>
-        <div className="flex flex-row justify-self-center gap-6 m-6">
-            <CopyButton buttonText='Copy Trello URL' textToCopy={modalData.trelloData.url} />
-        </div>
-            
-        <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-4 items-center text-right w-[80%] justify-self-center">
-            <h2>Title:</h2>
-            <input 
+        <div className="max-h-[90vh] overflow-y-auto flex flex-col p-4">
+            <div className="relative flex items-center justify-center pb-2">
+                <span className="font-bold text-white text-xl">
+                Edit Product
+                </span>
+                <button
+                    type="button"
+                    aria-label="Close modal"
+                    className="absolute right-0 bg-slate-400/50 rounded-md p-2 text-white cursor-pointer hover:bg-slate-600/50"
+                    onClick={handleCancel}
+                >
+                    <X className="w-4 h-4" />
+                </button>
+            </div>
+
+            <div className="flex flex-row flex-wrap justify-center gap-4 my-3">
+                {product.trelloData.url ? (
+                <EditableLink
+                    link={product.trelloData.url}
+                    displayName="Trello URL"
+                    name="trelloData.url"
+                    onChange={handleChange}
+                />
+                ) : null}
+                {product.trelloData.articleUrl ? (
+                <EditableLink
+                    link={product.trelloData.articleUrl}
+                    displayName="Article URL"
+                    name="trelloData.articleUrl"
+                    onChange={handleChange}
+                />
+                ) : null}
+                {product.trelloData.editorUrl ? (
+                <EditableLink
+                    link={product.trelloData.editorUrl}
+                    displayName="Editor URL"
+                    name="trelloData.editorUrl"
+                    onChange={handleChange}
+                />
+                ) : null}
+                {product.crowdinData?.crowdinUrl ? (
+                <EditableLink
+                    link={product.crowdinData.crowdinUrl}
+                    displayName="Crowdin URL"
+                    name="crowdinData.crowdinUrl"
+                    onChange={handleChange}
+                />
+                ) : null}
+                {product.youtubeData?.youTubeUrl ? (
+                <CopyButton
+                    buttonText="Copy YouTube URL"
+                    textToCopy={product.youtubeData.youTubeUrl}
+                />
+                ) : null}
+            </div>
+
+            <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-3 items-center text-right w-[80%] mx-auto">
+                <h2>Title:</h2>
+                <input
                 name="trelloData.title"
                 value={modalData.trelloData.title ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
-            />
+                />
 
-            <h2>Localized Title:</h2>
-            <input 
+                <h2>Localized Title:</h2>
+                <input
                 name="trelloData.localizedTitle"
                 value={modalData.trelloData.localizedTitle ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
-            />
-            
-            <h2>Language:</h2>
-            <select
+                />
+
+                <h2>Language:</h2>
+                <select
                 name="trelloData.targetLanguage"
-                value={modalData.trelloData.targetLanguage ?? ""} 
+                value={modalData.trelloData.targetLanguage ?? ""}
                 className={selectStyles}
                 onChange={handleChange}
-            >
+                >
                 {supportedLanguageEnum.map((language) => {
                     const code = ISO6391.getCode(language) || language;
                     return (
-                        <option key={language} value={code}>{language}</option>
-                    )
+                    <option key={language} value={code}>
+                        {language}
+                    </option>
+                    );
                 })}
-            </select>
+                </select>
 
-            <h2>Status:</h2>
-            <select
+                <h2>Status:</h2>
+                <select
                 name="productStatus"
-                value={modalData.productStatus} 
+                value={modalData.productStatus}
                 className={selectStyles}
                 onChange={handleChange}
-            >
+                >
                 {statusEnum.map((status) => {
                     return (
-                        <option key={status} value={status}>{capitalize(status)}</option>
-                    )
+                    <option key={status} value={status}>
+                        {capitalize(status)}
+                    </option>
+                    );
                 })}
-            </select>
+                </select>
 
-            <h2>Due:</h2>
-            <input
+                <h2>Due:</h2>
+                <input
                 name="trelloData.dueDate"
                 value={dateTimeFormat(modalData.trelloData.dueDate) ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
-            />
+                />
 
-            <h2>Last Activity:</h2>
-            <input
+                <h2>Last Activity:</h2>
+                <input
                 name="trelloData.dateLastActivity"
                 value={dateTimeFormat(modalData.trelloData.dateLastActivity) ?? ""}
                 className={inputStyles}
                 onChange={handleChange}
-            />
+                />
 
-            <h2>Words:</h2>
-            <input
+                <h2>Words:</h2>
+                <input
                 type="number"
                 name="trelloData.wordCount"
                 value={modalData.trelloData.wordCount ?? 0}
                 className={inputStyles}
                 onChange={handleChange}
-            />
+                />
 
-            <h2>Translation Progress:</h2>
-            <input
+                <h2>Translation Progress:</h2>
+                <input
                 type="number"
                 name="crowdinData.translationProgress"
                 value={modalData.crowdinData?.translationProgress ?? 0}
                 className={inputStyles}
                 onChange={handleChange}
-            />
+                />
 
-            <h2>Approval Progress:</h2>
-            <input
+                <h2>Approval Progress:</h2>
+                <input
                 type="number"
                 name="crowdinData.approvalProgress"
                 value={modalData.crowdinData?.approvalProgress ?? 0}
                 className={inputStyles}
                 onChange={handleChange}
-            />
-        </div>
-        <div className='flex flex-row p-4 justify-self-center gap-6'>
-            <button 
-                className='bg-green-500 p-2 rounded-md cursor-pointer hover:bg-green-600 text-white font-bold transition-colors duration-200'
+                />
+            </div>
+
+            <div className="flex flex-row p-4 justify-center gap-6">
+                <button
+                type="button"
+                className="bg-green-500 p-2 rounded-md cursor-pointer hover:bg-green-600 text-white font-bold transition-colors duration-200"
                 onClick={handleSave}
-            >
+                >
                 Save
-            </button>
-            <button 
-                className='bg-red-500 p-2 rounded-md cursor-pointer hover:bg-red-700 text-white font-bold transition-colors duration-200'
+                </button>
+                <button
+                type="button"
+                className="bg-slate-300/50 p-2 rounded-md cursor-pointer hover:bg-slate-500/50 text-white font-bold transition-colors duration-200"
                 onClick={handleCancel}
-            >Cancel
-            </button>
+                >
+                Cancel
+                </button>
+            </div>
         </div>
-        </>
     )
 }

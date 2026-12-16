@@ -1,14 +1,14 @@
 "use client"
 
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation'
 import ISO6391 from 'iso-639-1'
-import { LangOpsProduct } from "@/app/lib/types";
-import { capitalize, dateTimeFormat } from '@/app/lib/functions';
+import { LangOpsProduct } from "@/app/lib/types"
+import { capitalize, dateTimeFormat } from '@/app/lib/functions'
 import CopyButton from '@/app/ui/components/copy-button'
 import Link from 'next/link';
-import { buttonStyles } from '@/app/lib/styles';
-import { restoreProduct } from '@/app/lib/server-actions';
-
+import { buttonStyles } from '@/app/lib/styles'
+import { restoreProduct } from '@/app/lib/server-actions'
+import { X } from 'lucide-react'
 
 interface ModalDetailsProps {
   product: LangOpsProduct
@@ -27,40 +27,47 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
     router.back()
   }
   return (
-    <div className='h-[85vh] overflow-scroll'>
-      <span className="block text-center font-bold text-white text-xl p-4">
+    <div className='max-h-[90vh] flex flex-col p-4'>
+      <button
+        type="button"
+        aria-label="Close modal"
+        className="absolute right-2 top-2 bg-slate-400/50 rounded-md p-2 text-white cursor-pointer hover:bg-slate-600/50"
+        onClick={handleClose}
+      >
+        <X className="w-4 h-4" />
+      </button>
+      <span className="text-center font-bold text-white text-xl p-4">
         Product Details
       </span>
       <p className='block text-center text-white bg-blue-900/70 rounded-md p-2 m-6 w-auto justify-self-center'>{`This product has status "${product.productStatus}" and cannot be edited here. ` }
-      
         {
           product.productStatus !== 'deleted' ?
           <Link 
-            className='text-orange-400 underline'          
+            className='text-orange-400 underline'
             href={product.trelloData.url} 
             rel='noopener noreferrer' 
             target='_blank'
           > 
-          Please edit on Trello.
-        </Link>
+            Please edit on Trello.
+          </Link>
         : null
         }
       </p>
       {
         product.productStatus === 'deleted' ?
-        <div className='flex flex-row gap-6 justify-content-center justify-self-center'>
-          <button className='bg-red-600 p-2 rounded-md cursor-pointer hover:bg-red-700'>Delete Permanently</button>
-          <button
-            type='button'
-            className='bg-green-600 p-2 rounded-md cursor-pointer hover:bg-green-700'
-            onClick={() => handleRestore(product.trelloData.id)}
-          >
-            Restore
-          </button>
-        </div>
+          <div className='flex flex-row gap-6 justify-content-center justify-self-center'>
+            <button className='bg-red-600 p-2 rounded-md cursor-pointer hover:bg-red-700'>Delete Permanently</button>
+            <button
+              type='button'
+              className='bg-green-600 p-2 rounded-md cursor-pointer hover:bg-green-700'
+              onClick={() => handleRestore(product.trelloData.id)}
+            >
+              Restore
+            </button>
+          </div>
         : null
       }
-      <div className="flex flex-row justify-self-center gap-6 m-6">
+      <div className="flex flex-row justify-self-center justify-center gap-6 m-6">
         {
           product.trelloData.articleUrl ? 
           <CopyButton buttonText='Copy article URL' textToCopy={product.trelloData.articleUrl} /> :
@@ -83,83 +90,85 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
         }
         <CopyButton buttonText='Copy Trello URL' textToCopy={product.trelloData.url} />
       </div>
-          
-      <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-4 items-center text-right w-[80%] justify-self-center">
-        <h2>Title:</h2>
-        <input 
-            disabled={true} 
-            defaultValue={product.trelloData.title}
+
+      <div className='relative flex flex-col items-center min-h-0 flex-1 pb-2 overflow-y-auto h-auto'>
+        <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-4 items-center text-right w-[80%] justify-self-center">
+          <h2>Title:</h2>
+          <input 
+              disabled={true} 
+              defaultValue={product.trelloData.title}
+              className={inputStyles}
+          >
+          </input>
+          <h2>Localized Title:</h2>
+          <input 
+              disabled={true} 
+              defaultValue={product.trelloData.localizedTitle ?? ""}
+              className={inputStyles}
+          >
+          </input>
+          <h2>Language:</h2>
+          <input
+            disabled={true}
+            defaultValue={ISO6391.getName(product.trelloData.targetLanguage)}
             className={inputStyles}
-        >
-        </input>
-        <h2>Localized Title:</h2>
-        <input 
-            disabled={true} 
-            defaultValue={product.trelloData.localizedTitle ?? ""}
+          >
+          </input>
+          <h2>Status:</h2>
+          <input
+            disabled={true}
+            defaultValue={capitalize(product.productStatus)}
             className={inputStyles}
-        >
-        </input>
-        <h2>Language:</h2>
-        <input
-          disabled={true}
-          defaultValue={ISO6391.getName(product.trelloData.targetLanguage)}
-          className={inputStyles}
-        >
-        </input>
-        <h2>Status:</h2>
-        <input
-          disabled={true}
-          defaultValue={capitalize(product.productStatus)}
-          className={inputStyles}
-        >
-        </input>
-        <h2>Due:</h2>
-        <input
-          disabled={true}
-          defaultValue={dateTimeFormat(product.trelloData.dueDate ?? "")}
-          className={inputStyles}
-        >
-        </input>
-        <h2>Last Activity:</h2>
-        <input
-          disabled={true}
-          defaultValue={dateTimeFormat(product.trelloData.dateLastActivity)}
-          className={inputStyles}
-        >
-        </input>
-        <h2>Words:</h2>
-        <input
-          disabled={true}
-          defaultValue={product.trelloData.wordCount ?? 0}
-          className={inputStyles}
-        >
-        </input>
-        <h2>Translation Progress:</h2>
-        <input
-          disabled={true}
-          defaultValue={product.crowdinData?.translationProgress ?? 0}
-          className={inputStyles}
-        >
-        </input>
-        <h2>Approval Progress:</h2>
-        <input
-          disabled={true}
-          defaultValue={product.crowdinData?.approvalProgress ?? 0}
-          className={inputStyles}
-        >
-        </input>
+          >
+          </input>
+          <h2>Due:</h2>
+          <input
+            disabled={true}
+            defaultValue={dateTimeFormat(product.trelloData.dueDate ?? "")}
+            className={inputStyles}
+          >
+          </input>
+          <h2>Last Activity:</h2>
+          <input
+            disabled={true}
+            defaultValue={dateTimeFormat(product.trelloData.dateLastActivity)}
+            className={inputStyles}
+          >
+          </input>
+          <h2>Words:</h2>
+          <input
+            disabled={true}
+            defaultValue={product.trelloData.wordCount ?? 0}
+            className={inputStyles}
+          >
+          </input>
+          <h2>Translation Progress:</h2>
+          <input
+            disabled={true}
+            defaultValue={product.crowdinData?.translationProgress ?? 0}
+            className={inputStyles}
+          >
+          </input>
+          <h2>Approval Progress:</h2>
+          <input
+            disabled={true}
+            defaultValue={product.crowdinData?.approvalProgress ?? 0}
+            className={inputStyles}
+          >
+          </input>
+        </div>
       </div>
-      <div className='flex flex-row justify-self-center gap-10 m-6'>
+      <div className='flex flex-row justify-center gap-10 m-6'>
+        <button
+          className={`${buttonStyles} bg-red-600 hover:bg-red-800`}
+        >
+          Delete
+        </button>
         <button
           className={`${buttonStyles} bg-zinc-400 hover:bg-zinc-600`}
           onClick={handleClose}
         >
           Close
-        </button>
-        <button
-          className={`${buttonStyles} bg-red-600 hover:bg-red-800`}
-        >
-          Delete
         </button>
       </div>
     </div>

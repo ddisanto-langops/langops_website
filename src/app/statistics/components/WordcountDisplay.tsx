@@ -1,4 +1,4 @@
-import styles from "@/app/stats/stats.module.css"
+import styles from "@/app/statistics/stats.module.css"
 import { WordCountResponse } from "@/app/lib/types"
 
 interface WordcountDisplayProps {

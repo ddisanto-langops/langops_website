@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "src/app/stats"  ],
+, "src/app/statistics"  ],
   "exclude": ["node_modules"]
 }
