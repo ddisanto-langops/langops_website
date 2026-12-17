@@ -4,11 +4,12 @@ import { useRouter } from 'next/navigation'
 import ISO6391 from 'iso-639-1'
 import { LangOpsProduct } from "@/app/lib/types"
 import { capitalize, dateTimeFormat } from '@/app/lib/functions'
-import CopyButton from '@/app/ui/components/copy-button'
 import Link from 'next/link';
 import { buttonStyles } from '@/app/lib/styles'
 import { restoreProduct } from '@/app/lib/server-actions'
-import { X, Copy, Pencil } from 'lucide-react'
+import { X } from 'lucide-react'
+import CopyButtonLarge from '@/app/ui/components/copy-button-large'
+import { CopyButtonSmall } from '../copy-button-small'
 
 interface ModalDetailsProps {
   product: LangOpsProduct
@@ -70,29 +71,30 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
       <div className="flex flex-row justify-self-center justify-center gap-6 m-6">
         {
           product.trelloData.articleUrl ? 
-          <CopyButton buttonText='Copy article URL' textToCopy={product.trelloData.articleUrl} /> :
+          <CopyButtonLarge buttonText='Copy article URL' textToCopy={product.trelloData.articleUrl} /> :
           null
         }
         {
           product.trelloData.editorUrl ? 
-          <CopyButton buttonText='Copy editor URL' textToCopy={product.trelloData.editorUrl} /> :
+          <CopyButtonLarge buttonText='Copy editor URL' textToCopy={product.trelloData.editorUrl} /> :
           null
         }
         {
           product.crowdinData?.crowdinUrl ? 
-          <CopyButton buttonText='Copy Crowdin URL' textToCopy={product.crowdinData.crowdinUrl} /> :
+          <CopyButtonLarge buttonText='Copy Crowdin URL' textToCopy={product.crowdinData.crowdinUrl} /> :
           null
         }
         {
           product.youtubeData?.youTubeUrl ?
-          <CopyButton buttonText='Copy YouTube URL' textToCopy={product.youtubeData?.youTubeUrl} /> :
+          <CopyButtonLarge buttonText='Copy YouTube URL' textToCopy={product.youtubeData?.youTubeUrl} /> :
           null
         }
-        <CopyButton buttonText='Copy Trello URL' textToCopy={product.trelloData.url} />
+        <CopyButtonLarge buttonText='Copy Trello URL' textToCopy={product.trelloData.url} />
       </div>
 
       <div className='relative flex flex-col items-center min-h-0 flex-1 pb-2 overflow-y-auto h-auto'>
-        <div className="text-white grid grid-cols-[0.2fr_1fr] p-4 gap-4 items-center text-right w-[80%] justify-self-center">
+        <div className="text-white grid grid-cols-[0.2fr_1fr_0.2fr] p-4 gap-4 items-center text-right w-[80%] justify-self-center">
+          
           <h2>Title:</h2>
           <input 
               disabled={true} 
@@ -100,6 +102,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
               className={inputStyles}
           >
           </input>
+          <CopyButtonSmall textToCopy={product.trelloData.title} />
+
           <h2>Localized Title:</h2>
           <input 
               disabled={true} 
@@ -107,6 +111,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
               className={inputStyles}
           >
           </input>
+          <CopyButtonSmall textToCopy={product.trelloData.localizedTitle} />
+          
           <h2>Language:</h2>
           <input
             disabled={true}
@@ -114,6 +120,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+
           <h2>Status:</h2>
           <input
             disabled={true}
@@ -121,6 +129,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+
           <h2>Due:</h2>
           <input
             disabled={true}
@@ -128,6 +138,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+
           <h2>Last Activity:</h2>
           <input
             disabled={true}
@@ -135,6 +147,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+
           <h2>Words:</h2>
           <input
             disabled={true}
@@ -142,6 +156,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+
           <h2>Translation Progress:</h2>
           <input
             disabled={true}
@@ -149,6 +165,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+
           <h2>Approval Progress:</h2>
           <input
             disabled={true}
@@ -156,6 +174,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
             className={inputStyles}
           >
           </input>
+          <span></span>
+          
         </div>
       </div>
       <div className='flex flex-row justify-center gap-10 m-6'>

@@ -7,7 +7,7 @@ interface CopyButtonProps {
     textToCopy: string
 }
 
-export default function CopyButton({ buttonText, textToCopy}: CopyButtonProps) {
+export default function CopyButtonLarge({ buttonText, textToCopy}: CopyButtonProps) {
     const [isCopied, setIsCopied] = useState(false)
 
     const handleCopy = async () => {

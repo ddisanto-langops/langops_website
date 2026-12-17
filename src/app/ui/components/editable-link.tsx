@@ -3,14 +3,13 @@
 import { useState, ChangeEvent } from "react"
 import { Copy, Check, Pencil, Save, X } from "lucide-react";
 
+
 interface EditableLinkProps {
     link: string
     name: string
     displayName: string
     onChange: (event: ChangeEvent<HTMLInputElement>) => void
 }
-
-
 
 export function EditableLink({ link, name, displayName, onChange } : EditableLinkProps) {
     const [url, setURL] = useState(link)
