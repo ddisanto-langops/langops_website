@@ -8,14 +8,14 @@ import CopyButton from '@/app/ui/components/copy-button'
 import Link from 'next/link';
 import { buttonStyles } from '@/app/lib/styles'
 import { restoreProduct } from '@/app/lib/server-actions'
-import { X } from 'lucide-react'
+import { X, Copy, Pencil } from 'lucide-react'
 
 interface ModalDetailsProps {
   product: LangOpsProduct
 }
 
-export function ViewOnlyModal({ product }: ModalDetailsProps) {
-  const inputStyles = "field-sizing-content rounded-md bg-sky-500/50 p-2"
+export function ViewOnlyModal({ product } : ModalDetailsProps) {
+  const inputStyles = "truncate bg-sky-600/70 rounded-md h-full p-2"
 
   const router = useRouter()
 
@@ -27,7 +27,7 @@ export function ViewOnlyModal({ product }: ModalDetailsProps) {
     router.back()
   }
   return (
-    <div className='max-h-[90vh] flex flex-col p-4'>
+    <div className='max-h-[90vh] flex flex-col  w-full'>
       <button
         type="button"
         aria-label="Close modal"

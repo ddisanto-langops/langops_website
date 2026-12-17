@@ -56,7 +56,7 @@ export function EditModal({ product }: ModalDetailsProps) {
     }
     
     return (
-        <div className="max-h-[90vh] flex flex-col p-4">
+        <div className="max-h-[90vh] w-full flex flex-col z-30 justify-self-center">
             <div className="relative flex items-center justify-center pb-2">
                 <span className="font-bold text-white text-xl">
                 Edit Product
