@@ -39,13 +39,13 @@ export function EditableLink({ link, name, displayName, onChange } : EditableLin
     };
 
     return (
-        <div className="bg-sky-600/80 p-2 rounded-lg shadow-md shadow-sky-600/30">
+        <div className="bg-sky-800 p-2 rounded-lg shadow-md shadow-sky-600/30">
             <div className="flex flex-col text-white text-xs text-center">
                 <h1>{displayName}</h1>
             </div>
             <div className="flex flex-row gap-2">
                 <input
-                    className="bg-slate-600 text-white p-2 rounded-md h-auto"
+                    className="bg-slate-600/70 text-white p-2 rounded-md h-auto transition duration-200 focus:outline-none focus:border-sky-200 focus:shadow-md focus:shadow-sky-200/25"
                     type="url"
                     name={name}
                     disabled={!isEditing}

@@ -4,29 +4,30 @@ import { ChangeEvent, useState } from 'react';
 import { LangOpsProduct } from "@/app/lib/types";
 import { capitalize, dateTimeFormat } from '@/app/lib/functions';
 import CopyButton from '@/app/ui/components/copy-button-large'
-import { productCodeEnum, statusEnum, supportedLanguageEnum } from '@/app/lib/enums';
+import { groupDisplayNames, mediaGroups, productCodeEnum, statusEnum, supportedLanguageEnum } from '@/app/lib/enums';
 import ISO6391 from 'iso-639-1'
 import { useRouter } from 'next/navigation';
 import { editProduct } from '@/app/lib/server-actions';
 import { EditableLink } from '../editable-link';
 import { X, Info } from 'lucide-react';
 import { CopyButtonSmall } from '../copy-button-small';
+import { UnsavedChangesAlert } from '../unsaved-changes';
 
 interface ModalDetailsProps {
   product: LangOpsProduct
 }
 
 export function EditModal({ product }: ModalDetailsProps) {
-    const inputStyles = "rounded-md bg-sky-500/50 p-2 text-white overflow-scroll"
-    const selectStyles = "field-sizing-content rounded-md bg-sky-500/50 p-2 cursor-pointer text-white"
+    const inputStyles = "rounded-md bg-sky-800 p-2 text-white overflow-scroll transition duration-200 focus:outline-none focus:border-sky-200 focus:shadow-md focus:shadow-sky-200/25"
+    const selectStyles = "field-sizing-content rounded-md bg-sky-800 p-2 cursor-pointer text-white transition duration-200 focus:outline-none focus:border-sky-200 focus:shadow-md focus:shadow-sky-200/25"
 
     const router = useRouter()
 
     const [modalData, setModalData] = useState<LangOpsProduct>(product)
-    const [saved, setSaved] = useState(true)
+    
+    const saved = JSON.stringify(modalData) === JSON.stringify(product)
 
     const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        setSaved(false)
         const { name, value } = event.target;
 
         if (name.includes('.')) {
@@ -55,8 +56,23 @@ export function EditModal({ product }: ModalDetailsProps) {
 
     const handleSave = async () => {
         await editProduct(modalData)
-        setSaved(true)
         router.back()
+    }
+
+    const handleMediaGroups = (selected: string) => {
+        const contains = modalData.mediaGroups.includes(selected)
+        if (contains) {
+            const newGroup = modalData.mediaGroups.filter((group) => group !== selected)
+            setModalData((prev) => ({
+                ...prev,
+                mediaGroups: newGroup
+            }))
+        } else {
+            setModalData((prev) => ({
+                ...prev,
+                mediaGroups : [...modalData.mediaGroups, selected]
+            }))
+        }
     }
     
     return (
@@ -65,17 +81,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                 <span className="font-bold text-white text-xl">
                 Edit Product
                 </span>
-                {
-                    !saved ?
-                    <div >
-                        <p className='flex items-center gap-2 bg-orange-300 p-2 m-2 h-fit w-fit text-sm text-black rounded-lg shadow-md shadow-amber-300/50'
-                        >
-                            <Info className='w-4 h-4'></Info>
-                            This form contains unsaved changes.
-                        </p>
-                    </div> 
-                    : null
-                }
+                <UnsavedChangesAlert saved={saved} />
                 <button
                     type="button"
                     aria-label="Close modal"
@@ -225,6 +231,23 @@ export function EditModal({ product }: ModalDetailsProps) {
                 onChange={handleChange}
                 />
                 <span></span>
+            </div>
+
+            <div className='flex flex-row flex-wrap gap-4 justify-center items-center m-4 p-4'>
+                <p className='text-white'>Media Groups:</p>
+                {
+                    Object.entries(groupDisplayNames).map((group) => {
+                        return (
+                            <div
+                                key={group[0]}
+                                className={modalData.mediaGroups.includes(group[0]) ? "cursor-pointer text-orange-400 bg-blue-600 p-2 rounded-md border border-orange-400" : "cursor-pointer text-white bg-blue-800 opacity-50 hover:bg-blue-600 p-2 rounded-md border border-transparent"}
+                                onClick={() => handleMediaGroups(group[0])}
+                            >
+                                {group[1].toString()}
+                            </div>
+                        )
+                    })
+                }
             </div>
 
             <div className="flex flex-row p-4 justify-center gap-6">

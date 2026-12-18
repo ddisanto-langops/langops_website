@@ -16,7 +16,7 @@ interface ModalDetailsProps {
 }
 
 export function ViewOnlyModal({ product } : ModalDetailsProps) {
-  const inputStyles = "truncate bg-sky-600/70 rounded-md h-full p-2"
+  const inputStyles = "truncate bg-sky-800 rounded-md h-full p-2"
 
   const router = useRouter()
 
