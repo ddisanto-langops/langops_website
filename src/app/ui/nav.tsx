@@ -13,6 +13,7 @@ export function NavBar() {
                 <Link className="h-auto w-auto bg-sky-700 hover:trans rounded-lg p-2 hover:-translate-y-1 transition-transform duration-300" href={"/statistics"}>Translation Statistics</Link>
                 <Link className="h-auto w-auto bg-sky-700 hover:trans rounded-lg p-2 hover:-translate-y-1 transition-transform duration-300" href={"/products"}>Search Products</Link>
                 <Link className="h-auto w-auto bg-sky-700 hover:trans rounded-lg p-2 hover:-translate-y-1 transition-transform duration-300" href={"/idml"}>Label IDML Files</Link>
+                <Link className="h-auto w-auto bg-sky-700 hover:trans rounded-lg p-2 hover:-translate-y-1 transition-transform duration-300" href={"/logs"}>View Logs</Link>
             </nav>
         </div>
     )

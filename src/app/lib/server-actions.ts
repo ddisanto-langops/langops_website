@@ -16,7 +16,7 @@
 
 import { apiRequest } from "./langops-api";
 import { revalidatePath } from "next/cache";
-import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, StringMapResponse } from "./types";
+import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, StringMapResponse, WebhookFailure } from "./types";
 
 export async function restoreProduct(id: string) {
     const res = await apiRequest(`products/restore/${id}`, {method: 'PATCH'})
@@ -72,6 +72,18 @@ export async function getStringMap(projectId: number, fileId: number) {
         })
         return res as unknown as StringMapResponse
 
+    } catch {
+        return null
+    }
+}
+
+
+export async function getFailedWebhooks() {
+    try {
+        const res = await apiRequest(`webhooks/failures`, {
+            method: 'GET'
+        })
+        return res as unknown as WebhookFailure[]
     } catch {
         return null
     }
