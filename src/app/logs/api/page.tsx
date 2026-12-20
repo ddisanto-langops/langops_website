@@ -1,35 +1,21 @@
-"use client";
-
-import { getFailedWebhooks } from "@/app/lib/server-actions"
-import { WebhookFailure } from "@/app/lib/types"
 import { NavBar } from "@/app/ui/nav";
-import { useEffect, useState } from "react"
+import { WebhookTable } from "./components/webhook-table";
+import { getFailedWebhooks } from "@/app/lib/server-actions";
+import { Suspense } from "react";
 
-export default function LangOpsApiLogs() {
-    const [webhooks, setWebhooks] = useState<WebhookFailure[] | null>(null)
-    useEffect(() => {
-        const getWebhooks = async () => {
-            const webhooks = await getFailedWebhooks()
-            if (webhooks) {
-                setWebhooks(webhooks)
-            }
-            getWebhooks()
-        }
-       
-    }, [])
+async function WebhookLogs() {
+    const webhooks = await getFailedWebhooks()
+    return <WebhookTable webhooks={webhooks ?? []} />
+}
+
+export default async function LangOpsApiLogs() {
 
     return (
-        <div>
+        <div className="flex flex-col items-center">
             <NavBar />
-            <div>
-                {webhooks?.map((webhook) => {
-                    return (
-                        <p>{webhook.id}</p>
-                    )
-                })
-            }
-            </div>
+             <Suspense fallback={<p className="text-white m-4 bg-blue-600 rounded-md p-2">Loading API Logs...</p>}>
+                <WebhookLogs />
+            </Suspense>
         </div>
-        
     )
 }
