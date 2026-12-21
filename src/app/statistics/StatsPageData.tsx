@@ -3,6 +3,7 @@ import { toArray, buildQuery } from "../lib/functions";
 import { apiRequest } from "../lib/langops-api";
 import { WordcountDisplay } from "./components/WordcountDisplay";
 import { ProductCountDisplay } from "./components/ProductCountDisplay";
+import { getProductCount, getWordCount } from "../lib/server-actions";
 
 export async function StatsPageData({ searchParams }: UrlSearchProps) {
     const params = await searchParams
@@ -17,11 +18,9 @@ export async function StatsPageData({ searchParams }: UrlSearchProps) {
     
     const query = buildQuery(filters)
 
-    const productCountEndpoint = `products/productcount?${query}`
-    const productCount: ProductCountRepsonse = await apiRequest(productCountEndpoint, {method: 'GET'})
+    const productCount = await getProductCount(query)
 
-    const wordcountEndpoint = `products/wordcount?${query}`
-    const wordcount: WordCountResponse = await apiRequest(wordcountEndpoint, {method: 'GET'})
+    const wordcount = await getWordCount(query)
 
     return (
         <div>

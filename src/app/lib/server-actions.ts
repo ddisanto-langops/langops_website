@@ -16,7 +16,25 @@
 
 import { apiRequest } from "./langops-api";
 import { revalidatePath } from "next/cache";
-import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, StringMapItem, StringMapResponse, WebhookFailure } from "./types";
+import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, ProductCountRepsonse, StringMapItem, StringMapResponse, WebhookFailure, WordCountResponse } from "./types";
+
+export async function getProductCount(query: string) {
+    try {
+        const res = await apiRequest(`products/productcount?${query}`, {method: 'GET'})
+        return res as unknown as ProductCountRepsonse
+    } catch {
+        return null
+    }
+}
+
+export async function getWordCount(query: string) {
+    try {
+        const res = await apiRequest(`products/wordcount?${query}`, {method: 'GET'})
+        return res as unknown as WordCountResponse
+    } catch {
+        return null
+    }
+}
 
 export async function getProduct(id: string) {
     try {
