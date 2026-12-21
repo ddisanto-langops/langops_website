@@ -9,12 +9,21 @@ import { buttonStyles } from '@/app/lib/styles'
 import { X } from 'lucide-react'
 import CopyButtonLarge from '@/app/ui/components/copy-button-large'
 import { CopyButtonSmall } from '../copy-button-small'
+import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 interface ModalDetailsProps {
   product: LangOpsProduct
 }
 
 export function ViewOnlyModal({ product } : ModalDetailsProps) {
+  const [fullUrl, setFullUrl] = useState("")
+  const pathname = usePathname()
+
+  useEffect(() => {
+    setFullUrl(window.location.href)
+  }, [pathname])
+
   const inputStyles = "truncate bg-sky-800 rounded-md h-full p-2"
 
   const router = useRouter()
@@ -46,6 +55,7 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
           </Link>
       </p>
       <div className="flex flex-row justify-self-center justify-center gap-6 m-6">
+        <CopyButtonLarge buttonText='Copy Link to Product' textToCopy={fullUrl} />
         {
           product.trelloData.articleUrl ? 
           <CopyButtonLarge buttonText='Copy article URL' textToCopy={product.trelloData.articleUrl} /> :
@@ -79,7 +89,7 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
               className={inputStyles}
           >
           </input>
-          <CopyButtonSmall textToCopy={product.trelloData.title} />
+          <div className='flex flex-justify-start'><CopyButtonSmall textToCopy={product.trelloData.title} /></div>
 
           <h2>Localized Title:</h2>
           <input 
@@ -88,7 +98,7 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
               className={inputStyles}
           >
           </input>
-          <CopyButtonSmall textToCopy={product.trelloData.localizedTitle} />
+          <div className='flex flex-justify-start'><CopyButtonSmall textToCopy={product.trelloData.localizedTitle} /></div>
           
           <h2>Language:</h2>
           <input

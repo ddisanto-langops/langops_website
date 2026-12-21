@@ -12,12 +12,20 @@ import { EditableLink } from '../editable-link';
 import { X } from 'lucide-react';
 import { CopyButtonSmall } from '../copy-button-small';
 import { UnsavedChangesAlert } from '../unsaved-changes';
+import { usePathname } from 'next/navigation';
+import CopyButtonLarge from '@/app/ui/components/copy-button-large';
 
 interface ModalDetailsProps {
   product: LangOpsProduct
 }
 
 export function EditModal({ product }: ModalDetailsProps) {
+    const [fullUrl, setFullUrl] = useState("")
+    const pathname = usePathname()
+
+    useEffect(() => {
+        setFullUrl(window.location.href)
+    }, [pathname])
 
     useEffect(() => {
         setModalData(product)
@@ -111,6 +119,10 @@ export function EditModal({ product }: ModalDetailsProps) {
                     <X className="w-4 h-4" />
                 </button>
             </div>
+            <div className='flex flex-row justify-center w-auto'>
+                <CopyButtonLarge buttonText='Copy Link to Product' textToCopy={fullUrl} />
+            </div>
+            
 
             <div className="flex flex-row flex-wrap justify-center gap-4 my-3">
                 {product.trelloData.url ? (

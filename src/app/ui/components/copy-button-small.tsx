@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-import { text } from "stream/consumers";
 
 interface CopyButtonProps {
     textToCopy: string | null
