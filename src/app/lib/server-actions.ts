@@ -16,7 +16,18 @@
 
 import { apiRequest } from "./langops-api";
 import { revalidatePath } from "next/cache";
-import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, StringMapResponse, WebhookFailure } from "./types";
+import { CrowdinFilesResponse, CrowdinProjectResponse, LangOpsProduct, StringMapItem, StringMapResponse, WebhookFailure } from "./types";
+
+export async function getProduct(id: string) {
+    try {
+        const res = await apiRequest(`products/${id}`, {
+            method: 'GET'
+        })
+        return res as unknown as LangOpsProduct
+    } catch {
+        return null
+    }
+}
 
 export async function restoreProduct(id: string) {
     const res = await apiRequest(`products/restore/${id}`, {method: 'PATCH'})
@@ -36,6 +47,18 @@ export async function editProduct(product: LangOpsProduct) {
 export async function softDelete(id: string) {
     try {
         const res = await apiRequest(`products/delete/${id}`, {
+            method: 'DELETE'
+        })
+        revalidatePath("/products")
+        return res.status
+    } catch {
+        return null
+    }
+}
+
+export async function permanentDelete(id: string) {
+    try {
+        const res = await apiRequest(`products/permanent-delete/${id}`, {
             method: 'DELETE'
         })
         revalidatePath("/products")
@@ -107,6 +130,18 @@ export async function deleteFailedWebhook(id: string) {
             method: 'DELETE'
         })
         revalidatePath("/logs/api")
+        return res
+    } catch {
+        return null
+    }
+}
+
+export async function labelIdml(projectId: number, stringMap: StringMapItem[]) {
+    try {
+        const res = await apiRequest(`idml/label/${projectId}`, { 
+            method: 'POST',
+            body: JSON.stringify(stringMap)
+        })
         return res
     } catch {
         return null

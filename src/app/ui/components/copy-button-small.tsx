@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { text } from "stream/consumers";
 
 interface CopyButtonProps {
-    textToCopy: string
+    textToCopy: string | null
 }
 
 export function CopyButtonSmall({ textToCopy}: CopyButtonProps) {
+    if (!textToCopy) return
+    
     const [isCopied, setIsCopied] = useState(false)
 
     const handleCopy = async () => {

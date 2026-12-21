@@ -6,7 +6,6 @@ import { LangOpsProduct } from "@/app/lib/types"
 import { capitalize, dateTimeFormat } from '@/app/lib/functions'
 import Link from 'next/link';
 import { buttonStyles } from '@/app/lib/styles'
-import { restoreProduct } from '@/app/lib/server-actions'
 import { X } from 'lucide-react'
 import CopyButtonLarge from '@/app/ui/components/copy-button-large'
 import { CopyButtonSmall } from '../copy-button-small'
@@ -19,10 +18,6 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
   const inputStyles = "truncate bg-sky-800 rounded-md h-full p-2"
 
   const router = useRouter()
-
-  const handleRestore = async (id: string) => {
-    await restoreProduct(id)
-  }
 
   const handleClose = () => {
     router.back()
@@ -41,8 +36,6 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
         Product Details
       </span>
       <p className="text-center text-amber-100 bg-blue-900/70 rounded-md p-2 m-6 w-fit self-center">{`This product has status "${product.productStatus}" and cannot be edited here. ` }
-        {
-          product.productStatus !== 'deleted' ?
           <Link 
             className='text-orange-400 underline'
             href={product.trelloData.url} 
@@ -51,23 +44,7 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
           > 
             Please edit on Trello.
           </Link>
-        : null
-        }
       </p>
-      {
-        product.productStatus === 'deleted' ?
-          <div className='flex flex-row gap-6 justify-content-center justify-self-center'>
-            <button className='bg-red-600 p-2 rounded-md cursor-pointer hover:bg-red-700'>Delete Permanently</button>
-            <button
-              type='button'
-              className='bg-green-600 p-2 rounded-md cursor-pointer hover:bg-green-700'
-              onClick={() => handleRestore(product.trelloData.id)}
-            >
-              Restore
-            </button>
-          </div>
-        : null
-      }
       <div className="flex flex-row justify-self-center justify-center gap-6 m-6">
         {
           product.trelloData.articleUrl ? 
@@ -85,8 +62,8 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
           null
         }
         {
-          product.youtubeData?.youTubeUrl ?
-          <CopyButtonLarge buttonText='Copy YouTube URL' textToCopy={product.youtubeData?.youTubeUrl} /> :
+          product.youtubeData?.url ?
+          <CopyButtonLarge buttonText='Copy YouTube URL' textToCopy={product.youtubeData?.url} /> :
           null
         }
         <CopyButtonLarge buttonText='Copy Trello URL' textToCopy={product.trelloData.url} />
@@ -143,7 +120,7 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
           <h2>Last Activity:</h2>
           <input
             disabled={true}
-            defaultValue={dateTimeFormat(product.trelloData.dateLastActivity)}
+            defaultValue={dateTimeFormat(product.trelloData.dateLastActivity ?? "")}
             className={inputStyles}
           >
           </input>
@@ -179,11 +156,6 @@ export function ViewOnlyModal({ product } : ModalDetailsProps) {
         </div>
       </div>
       <div className='flex flex-row justify-center gap-10 m-6'>
-        <button
-          className={`${buttonStyles} bg-red-600 hover:bg-red-800`}
-        >
-          Delete
-        </button>
         <button
           className={`${buttonStyles} bg-zinc-400 hover:bg-zinc-600`}
           onClick={handleClose}

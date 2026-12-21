@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { PaginatedProductResponse } from "@/app/lib/types"
 import styles from "@/app/products/products.module.css"
 import ISO6391 from 'iso-639-1'
+import { capitalize } from "@/app/lib/functions";
 
 interface TableProps {
     products: PaginatedProductResponse
@@ -35,7 +36,7 @@ export function ProductTable({ products }: TableProps) {
                                 >
                                     <td className={styles.tableCell}>{product.trelloData.title}</td>
                                     <td className={styles.tableCell}>{product.trelloData.targetLanguage ? ISO6391.getName(product.trelloData.targetLanguage) : null}</td>
-                                    <td className={styles.tableCell}>{product.productStatus}</td>
+                                    <td className={styles.tableCell}>{capitalize(product.productStatus)}</td>
                                     <td className={styles.tableCell}>{product.trelloData.dueDate}</td>
                                 </tr>
                                 

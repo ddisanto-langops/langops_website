@@ -1,15 +1,15 @@
 "use client"
 
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useState, useEffect } from 'react';
 import { LangOpsProduct } from "@/app/lib/types";
 import { capitalize, dateTimeFormat } from '@/app/lib/functions';
 import CopyButton from '@/app/ui/components/copy-button-large'
-import { groupDisplayNames, mediaGroups, productCodeEnum, statusEnum, supportedLanguageEnum } from '@/app/lib/enums';
+import { groupDisplayNames, productCodeEnum, statusEnum, supportedLanguageEnum } from '@/app/lib/enums';
 import ISO6391 from 'iso-639-1'
 import { useRouter } from 'next/navigation';
-import { editProduct } from '@/app/lib/server-actions';
+import { editProduct, permanentDelete, restoreProduct, softDelete } from '@/app/lib/server-actions';
 import { EditableLink } from '../editable-link';
-import { X, Info } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CopyButtonSmall } from '../copy-button-small';
 import { UnsavedChangesAlert } from '../unsaved-changes';
 
@@ -18,6 +18,11 @@ interface ModalDetailsProps {
 }
 
 export function EditModal({ product }: ModalDetailsProps) {
+
+    useEffect(() => {
+        setModalData(product)
+    }, [product])
+
     const inputStyles = "rounded-md bg-sky-800 p-2 text-white overflow-scroll transition duration-200 focus:outline-none focus:border-sky-200 focus:shadow-md focus:shadow-sky-200/25"
     const selectStyles = "field-sizing-content rounded-md bg-sky-800 p-2 cursor-pointer text-white transition duration-200 focus:outline-none focus:border-sky-200 focus:shadow-md focus:shadow-sky-200/25"
 
@@ -74,6 +79,21 @@ export function EditModal({ product }: ModalDetailsProps) {
             }))
         }
     }
+
+    const handleRestore = async (id: string) => {
+        await restoreProduct(id)
+    }
+    
+    const handleSoftDelete = async (id: string) => {
+        await softDelete(id)
+    }
+
+    const handlePermanentDelete = async (id: string) => {
+        const confirmed = window.confirm("Are you sure you want to permanently delete this product? This action cannot be undone.")
+        if (!confirmed) return
+        await permanentDelete(id)
+        router.back()
+    }
     
     return (
         <div className="max-h-[90vh] w-full flex flex-col z-30 justify-self-center">
@@ -125,10 +145,10 @@ export function EditModal({ product }: ModalDetailsProps) {
                     onChange={handleChange}
                 />
                 ) : null}
-                {product.youtubeData?.youTubeUrl ? (
+                {product.youtubeData?.url ? (
                 <CopyButton
                     buttonText="Copy YouTube URL"
-                    textToCopy={product.youtubeData.youTubeUrl}
+                    textToCopy={product.youtubeData.url}
                 />
                 ) : null}
             </div>
@@ -207,7 +227,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                 <h2>Date Published:</h2>
                 <input
                     name="trelloData.datePublished"
-                    value={dateTimeFormat(modalData.trelloData.datePublished) ?? ""}
+                    value={dateTimeFormat(modalData.trelloData.datePublished ?? "")}
                     className={inputStyles}
                     onChange={handleChange}
                 />
@@ -216,7 +236,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                 <h2>Date Archived:</h2>
                 <input
                     name="trelloData.dateArchived"
-                    value={dateTimeFormat(modalData.trelloData.dateArchived) ?? ""}
+                    value={dateTimeFormat(modalData.trelloData.dateArchived ?? "")}
                     className={inputStyles}
                     onChange={handleChange}
                 />
@@ -251,6 +271,35 @@ export function EditModal({ product }: ModalDetailsProps) {
             </div>
 
             <div className="flex flex-row p-4 justify-center gap-6">
+                {
+                    product.productStatus === 'deleted' ?
+                        <div className='flex flex-row gap-6 justify-content-center justify-self-center'>
+                            <button 
+                                type='button'
+                                className='bg-red-600 p-2 rounded-md cursor-pointer hover:bg-red-700 text-white font-bold'
+                                onClick={() => handlePermanentDelete(product.trelloData.id)}
+                            >
+                                Delete Permanently
+                            </button>
+                            <button
+                                type='button'
+                                className='bg-green-600 p-2 rounded-md cursor-pointer hover:bg-green-700 font-bold text-white'
+                                onClick={() => handleRestore(product.trelloData.id)}
+                            >
+                                Restore
+                            </button>
+                        </div>
+                    : 
+                    <div>
+                        <button
+                            type='button'
+                            className="bg-red-600 hover:bg-red-700 font-bold rounded-md p-2 text-white cursor-pointer"
+                            onClick={() => handleSoftDelete(product.trelloData.id)}
+                        >
+                            Delete
+                        </button>
+                    </div>
+                }
                 <button
                     type="button"
                     disabled={saved}
@@ -264,7 +313,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                     className="bg-slate-300/50 p-2 rounded-md cursor-pointer hover:bg-slate-500/50 text-white font-bold transition-colors duration-200"
                     onClick={handleCancel}
                 >
-                    Cancel
+                    Close
                 </button>
             </div>
         </div>
