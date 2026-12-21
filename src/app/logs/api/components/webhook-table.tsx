@@ -2,14 +2,23 @@
 
 import { WebhookFailure } from "@/app/lib/types";
 import { dateTimeFormat } from "@/app/lib/functions";
-import { deleteFailedWebhook } from "@/app/lib/server-actions";
+import { deleteFailedWebhook, getFailedWebhooks } from "@/app/lib/server-actions";
+import { useState, useEffect } from "react";
 
-interface WebhookTableProps {
-    webhooks: WebhookFailure[]
-}
-export function WebhookTable({ webhooks } : WebhookTableProps) {
+export function WebhookTable() {
+    const [webhooks, setWebhooks] = useState<WebhookFailure[] | null>(null)
+
+    useEffect(() => {
+        const getWebhooks = async () => {
+            const webhooks = await getFailedWebhooks()
+            setWebhooks(webhooks)
+        }
+       getWebhooks()
+    }, [])
+
     const handleDelete = (id: string) => {
         deleteFailedWebhook(id)
+        setWebhooks((prev) => (prev ? prev.filter((webhook) => webhook.id !== id) : null));
     }
 
     return (

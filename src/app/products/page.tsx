@@ -4,11 +4,6 @@ import { UrlSearchProps } from "../lib/types";
 import { Filter } from "../lib/filter";
 import { ProductData } from "./ProductPageData";
 
-
-
-
-
-
 export default function ProductsPage({ searchParams }: UrlSearchProps) {
     
     return (

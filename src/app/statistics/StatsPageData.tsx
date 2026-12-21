@@ -1,6 +1,5 @@
-import { UrlSearchProps, GetProductFilters, ProductCountRepsonse, WordCountResponse } from "../lib/types";
+import { UrlSearchProps, GetProductFilters } from "../lib/types";
 import { toArray, buildQuery } from "../lib/functions";
-import { apiRequest } from "../lib/langops-api";
 import { WordcountDisplay } from "./components/WordcountDisplay";
 import { ProductCountDisplay } from "./components/ProductCountDisplay";
 import { getProductCount, getWordCount } from "../lib/server-actions";
