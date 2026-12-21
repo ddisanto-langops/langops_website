@@ -1,13 +1,13 @@
 /**
- * IMPORTANT NOTES: LangOps API
- * READ THIS TO AVOID WASTING YOUR TIME
+ * IMPORTANT NOTES: LANGOPS API HANDLER
+ * READ THIS TO AVOID WASTING YOUR TIME!
  *  1.  A LEADING slash is not needed when calling apiRequest(),
  *      because it is automatically inserted in the API handler (langops-api.ts).
  *      If you accidentally insert a LEADING slash in the server actions below,
  *      your request WILL return a 404, and logs will not necessarily show the extra slash!
  *  
  *  2.  The LangOps API handler (langops-api.ts) automatically parses JSON, 
- *      so don't call res.json() again in these server actions!
+ *      so don't call res.json() again for those server actions!
  *      This does not apply to other APIs, like Crowdin.
 */
 
@@ -31,6 +31,18 @@ export async function editProduct(product: LangOpsProduct) {
     })
     revalidatePath('/products')
     return res.status
+}
+
+export async function softDelete(id: string) {
+    try {
+        const res = await apiRequest(`products/delete/${id}`, {
+            method: 'DELETE'
+        })
+        revalidatePath("/products")
+        return res.status
+    } catch {
+        return null
+    }
 }
 
 export async function getCrowdinProjects() {
@@ -84,6 +96,18 @@ export async function getFailedWebhooks() {
             method: 'GET'
         })
         return res as unknown as WebhookFailure[]
+    } catch {
+        return null
+    }
+}
+
+export async function deleteFailedWebhook(id: string) {
+    try {
+        const res = await apiRequest(`webhooks/failures/delete/${id}`, {
+            method: 'DELETE'
+        })
+        revalidatePath("/logs/api")
+        return res
     } catch {
         return null
     }
