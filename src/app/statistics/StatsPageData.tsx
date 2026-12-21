@@ -12,7 +12,8 @@ export async function StatsPageData({ searchParams }: UrlSearchProps) {
         productCodes: toArray(params.productCodes),
         mediaGroups: toArray(params.mediaGroups),
         dateFrom: params.dateFrom,
-        dateTo: params.dateTo
+        dateTo: params.dateTo,
+        status: ["published", "archived"] // ONLY PRODUCTS THAT ARE PUBLISHED OR ARCHIVED ARE COUNTED ON STATS PAGES
     }
     
     const query = buildQuery(filters)
