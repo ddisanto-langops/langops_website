@@ -1,5 +1,5 @@
 services:
-  langops-website:
+  web:
     build:
       context: .
       dockerfile: Dockerfile

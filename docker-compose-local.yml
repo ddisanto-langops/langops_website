@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: langops_website
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - BASEPATH=http://host.docker.internal:8000/api/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
