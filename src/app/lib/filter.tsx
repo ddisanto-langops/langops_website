@@ -19,7 +19,7 @@ export function Filter() {
   const searchParams = useSearchParams();
 
   // list of pages where certain filters are unavailable
-  const restrictFilters = ['/stats']
+  const restrictFilters = ['/statistics']
   const disabled = restrictFilters.includes(pathname)
 
   const [draftQuery, setDraftQuery] = useState<GetProductFilters>(() => ({
