@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 
 export default function Home() {
+  const divStyle = "h-auto w-md cursor-pointer bg-sky-600/80 text-amber-100 p-6 m-6 rounded-lg hover:shadow-lg hover:bg-sky-500/80 hover:shadow-sky-600/30 hover:-translate-y-1 transition-transform duration-300 hover:border hover:border-orange-400"
   return (
     <div>
       <NavBar />
@@ -17,7 +18,7 @@ export default function Home() {
       
       <div className='flex flex-row g-6 mt-6 flex-wrap justify-center'>
         <Link href={"/statistics"}>
-          <div className="h-auto w-md cursor-pointer bg-sky-600/80 text-amber-100 p-6 m-6 rounded-lg hover:shadow-lg hover:bg-sky-500/80 hover:shadow-sky-600/30 hover:-translate-y-2 transition-transform duration-300">
+          <div className={divStyle}>
             <ChartBar className='w-8 h-8'></ChartBar>
             <h3 className='text-lg pt-4 pb-4 font-bold'>View and sort translation statistics</h3>
             <p>View the word count and product type of published and archived translations for all supported languages. You can filter this by product code, media group, and language.</p>
@@ -27,7 +28,7 @@ export default function Home() {
         <Link 
           href={"/products"}
         >
-          <div className="h-auto w-md cursor-pointer bg-sky-600/80 text-amber-100 p-6 m-6 rounded-lg hover:shadow-lg hover:bg-sky-500/80 hover:shadow-sky-600/30 hover:-translate-y-2 transition-transform duration-300">
+          <div className={divStyle}>
             <Search className='w-8 h-8'></Search>
             <h3 className='text-lg pt-4 pb-4 font-bold'>Search for and edit products</h3>
             <p>View full details on all products in the database, including status, localized title, and translation progress. Easily copy or edit links. Pending products are view-only.</p>
@@ -35,7 +36,7 @@ export default function Home() {
         </Link>
         
         <Link href={"/idml"}>
-          <div className="h-auto w-md cursor-pointer bg-sky-600/80 text-amber-100 p-6 m-6 rounded-lg hover:shadow-lg hover:bg-sky-500/80 hover:shadow-sky-600/30 hover:-translate-y-2 transition-transform duration-300">
+          <div className={divStyle}>
             <File className='w-8 h-8'></File>
             <h3 className='text-lg pt-4 pb-4 font-bold'>Label IDML files</h3>
             <p>Apply Crowdin string labels to any IDML file, grouping by article. This allows easy assignment of individual articles to translators in Crowdin, while avoiding loss of context.</p>
@@ -43,7 +44,7 @@ export default function Home() {
         </Link>
         
         <Link href={"/logs"}>
-          <div className="h-auto w-md cursor-pointer bg-sky-600/80 text-amber-100 p-6 m-6 rounded-lg hover:shadow-lg hover:bg-sky-500/80 hover:shadow-sky-600/30 hover:-translate-y-2 transition-transform duration-300">
+          <div className={divStyle}>
             <Logs className='w-8 h-8'></Logs>
             <h3 className='text-lg pt-4 pb-4 font-bold'>View Logs</h3>
             <p>All logs for LangOps automations in one easy-to-read place.</p>
