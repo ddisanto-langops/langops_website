@@ -46,49 +46,51 @@ export function Filter() {
     const toUrl = searchParams.get("dateTo");
 
     if (fromUrl && toUrl) {
-      setDateRange({ start: parseDate(fromUrl), end: parseDate(toUrl) });
+      setDateRange({ start: parseDate(fromUrl), end: parseDate(toUrl) })
       setDraftQuery((prev) => ({
         ...prev,
         dateFrom: fromUrl,
         dateTo: toUrl,
-      }));
-      return;
+      }))
+      return
+
     } else {
-      setDateRange(null)
-    }
-
-    const today = new Date();
-    const getDateFrom = () => {
-      if (pathname.startsWith("/products")) {
-        return undefined
-      } else {
-        return `${today.getFullYear()}-01-01`
+      const today = new Date()
+      const getDateFrom = () => {
+        if (pathname.startsWith("/products")) {
+          return undefined
+        } else {
+          return `${today.getFullYear()}-01-01`
+        }
       }
-    }
-    
-    const getDateTo = () => {
-      if (pathname.startsWith("/products")) {
-        return undefined
-      } else {
-        return today.toISOString().slice(0, 10)
+      const getDateTo = () => {
+        if (pathname.startsWith("/products")) {
+          return undefined
+        } else {
+          return today.toISOString().slice(0, 10)
+        }
       }
-    }
+      const dateFrom = getDateFrom()
+      const dateTo = getDateTo()
+      
+      if (dateFrom && dateTo) {
+        setDateRange({
+          start: parseDate(dateFrom),
+          end: parseDate(dateTo)
+        })
+        const nextParams = new URLSearchParams(searchParams.toString())
+        nextParams.set("dateFrom", dateFrom)
+        nextParams.set("dateTo", dateTo)
+        router.replace(`${pathname}?${nextParams.toString()}`)
+      }
+      
 
-    const dateFrom = getDateFrom()
-    const dateTo = getDateTo()
-    
-    if (dateFrom && dateTo) {
-      setDateRange({
-        start: parseDate(dateFrom),
-        end: parseDate(dateTo)
-      })
+      setDraftQuery((prev) => ({
+        ...prev,
+        dateFrom,
+        dateTo,
+      }))
     }
-
-    setDraftQuery((prev) => ({
-      ...prev,
-      dateFrom,
-      dateTo,
-    }))
   }, [searchParams, pathname, router]);
 
   const handleLanguageFilter = (values: Key[]) => {
