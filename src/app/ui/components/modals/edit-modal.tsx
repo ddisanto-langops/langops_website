@@ -173,7 +173,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                     className={inputStyles}
                     onChange={handleChange}
                 />
-                <CopyButtonSmall textToCopy={modalData.trelloData.title} />
+                <div className='flex flex-justify-start'><CopyButtonSmall textToCopy={modalData.trelloData.title} /></div>
 
                 <h2>Localized Title:</h2>
                 <input
@@ -182,7 +182,7 @@ export function EditModal({ product }: ModalDetailsProps) {
                     className={inputStyles}
                     onChange={handleChange}
                 />
-                <CopyButtonSmall textToCopy={modalData.trelloData.localizedTitle} />
+                <div className='flex flex-justify-start'><CopyButtonSmall textToCopy={modalData.trelloData.localizedTitle} /></div>
 
                 <h2>Language:</h2>
                 <select
